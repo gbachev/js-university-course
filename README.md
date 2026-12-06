@@ -1,6 +1,6 @@
 # JavaScript course: examples and tasks
 
-The code for the JavaScript course at [gbachev.com](https://gbachev.com). Every lecture that teaches code has a folder here with:
+The code for the [JavaScript course at gbachev.com](https://gbachev.com/courses/javascript). Every lecture that teaches code has a folder here with:
 
 - `examples/` - the code from the lecture, ready to run
 - `tasks/` - tasks to solve, each with tests that tell us when it works
