@@ -40,7 +40,7 @@ const credentialChecks = {
         const email =
             typeof value === 'string' ? value.trim().toLowerCase() : '';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-            return { error: 'Enter an email address, like ada@example.com' };
+            return { error: 'Enter an email address, like jane@example.com' };
         }
         return { value: email };
     },

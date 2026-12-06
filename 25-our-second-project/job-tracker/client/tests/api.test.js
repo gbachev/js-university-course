@@ -42,25 +42,25 @@ const application = {
 describe('the calls', () => {
     it('signUp posts the email and password as JSON and gives back the user', async () => {
         const fetch = mockFetch(
-            jsonResponse({ user: { id: 1, email: 'ada@example.com' } }, 201),
+            jsonResponse({ user: { id: 1, email: 'jane@example.com' } }, 201),
         );
 
-        const user = await signUp('ada@example.com', 'correct horse');
+        const user = await signUp('jane@example.com', 'correct horse');
 
-        expect(user).toEqual({ id: 1, email: 'ada@example.com' });
+        expect(user).toEqual({ id: 1, email: 'jane@example.com' });
         expect(fetch).toHaveBeenCalledWith('/api/auth/signup', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: '{"email":"ada@example.com","password":"correct horse"}',
+            body: '{"email":"jane@example.com","password":"correct horse"}',
         });
     });
 
     it('logIn posts to /api/auth/login', async () => {
         const fetch = mockFetch(
-            jsonResponse({ user: { id: 1, email: 'ada@example.com' } }),
+            jsonResponse({ user: { id: 1, email: 'jane@example.com' } }),
         );
 
-        await logIn('ada@example.com', 'correct horse');
+        await logIn('jane@example.com', 'correct horse');
 
         const [path, options] = fetch.mock.calls[0];
         expect(path).toBe('/api/auth/login');
@@ -131,7 +131,7 @@ describe('errors', () => {
     it('turns an error answer into an ApiError with its status and message', async () => {
         mockFetch(jsonResponse({ error: 'Wrong email or password' }, 401));
 
-        const error = await logIn('ada@example.com', 'wrong').catch((e) => e);
+        const error = await logIn('jane@example.com', 'wrong').catch((e) => e);
 
         expect(error).toBeInstanceOf(ApiError);
         expect(error.status).toBe(401);
@@ -188,10 +188,10 @@ describe('errors', () => {
 
 describe('currentUser', () => {
     it('gives the user when the session is good', async () => {
-        mockFetch(jsonResponse({ user: { id: 1, email: 'ada@example.com' } }));
+        mockFetch(jsonResponse({ user: { id: 1, email: 'jane@example.com' } }));
         expect(await currentUser()).toEqual({
             id: 1,
-            email: 'ada@example.com',
+            email: 'jane@example.com',
         });
     });
 

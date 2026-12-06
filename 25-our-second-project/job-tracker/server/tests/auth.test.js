@@ -180,7 +180,7 @@ test('sign-up checks the email and the password', async () => {
     assert.deepEqual(await response.json(), {
         error: 'Check the highlighted fields',
         fields: {
-            email: 'Enter an email address, like ada@example.com',
+            email: 'Enter an email address, like jane@example.com',
             password: 'Use 8 to 128 characters',
         },
     });
